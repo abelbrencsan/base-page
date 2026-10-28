@@ -49,11 +49,11 @@ details.details {
 	}
 
 	&:not(:last-of-type) {
-		margin-bottom: 0;
-	}
+		margin-bottom: var(--block-margin);
 
-	&:not(:first-of-type) {
-		margin-top: var(--block-margin);
+		&[open] {
+			margin-bottom: 0;
+		}
 	}
 
 	&[open] {

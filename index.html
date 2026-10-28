@@ -154,7 +154,7 @@
 	</div>
 
 	<!-- Home slider -->
-	<div class="home-slider glider" data-home-slider hidden>
+	<div class="home-slider glider" data-home-slider>
 		<ul class="glider-list" data-home-slider-viewport>
 			<li data-home-slider-list-item>
 				<div class="home-slider-item glider-item">
@@ -231,41 +231,41 @@
 	</div>
 
 	<!-- Sample tour -->
-	<div id="sample-tour" class="tour" data-tour>
+	<div id="sample-tour" class="tour" data-tour hidden>
 		<div class="tour-viewport" data-tour-viewport>
 			<div id="scene-1" class="tour-scene tour-scene--map" data-tour-scene="map" data-tour-scene-top-left-coordinate="0,0" data-tour-scene-bottom-right-coordinate="5000,2500" data-tour-scene-effect="cloud">
 				<ul class="tour-scene-tile-list" data-tour-scene-tile-list data-tour-scene-map-tile-columns="2">
 					<li>
 						<picture>
-							<img src="/images/tour/maps/01-0-0.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
+							<img src="/images/tour/maps/001-0-0.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
 						</picture>
 					</li>
 					<li>
 						<picture>
-							<img src="/images/tour/maps/01-1-0.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
+							<img src="/images/tour/maps/001-1-0.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
 						</picture>
 					</li>
 					<li>
 						<picture>
-							<img src="/images/tour/maps/01-0-1.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
+							<img src="/images/tour/maps/001-0-1.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
 						</picture>
 					</li>
 					<li>
 						<picture>
-							<img src="/images/tour/maps/01-1-1.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
+							<img src="/images/tour/maps/001-1-1.jpg" loading="lazy" width="1250" height="2500" alt="Lorem ipsum">
 						</picture>
 					</li>
 				</ul>
-				<ul class="tour-scene-layer-list">
-					<li>
-						<picture>
-							<img src="/images/tour/layers/01.png" loading="lazy" width="2500" height="5000" alt="Lorem ipsum">
-						</picture>
+				<ul class="tour-scene-pathway-list">
+					<li data-tour-scene-pathway="pathway-1" data-tour-scene-pathway-color="blue">
+						<svg version="1.1" viewBox="0 0 2500 5000" xmlns="http://www.w3.org/2000/svg">
+							<path d="m1443.7 695.99-22.393 21.547 1.7234 51.209-116.67 237.69-150.5 80.248-17.607 34.736 13.885 230.67 554.29-180.96-95.442-191.6-22.963-44.492-18.658-17.223-146.33-149.07"/>
+						</svg>
 					</li>
-					<li>
-						<picture>
-							<img src="/images/tour/layers/02.png" loading="lazy" width="2500" height="5000" alt="Lorem ipsum">
-						</picture>
+					<li data-tour-scene-pathway="pathway-2" data-tour-scene-pathway-color="red">
+						<svg version="1.1" viewBox="0 0 2500 5000" xmlns="http://www.w3.org/2000/svg">
+							<path d="m193.84 1686.2 1.0148-17.252 65.965 2.5371 88.292 7.6114 64.95 10.656 57.339 19.79 76.114-42.116 34.505 1.5223 105.04 24.356 54.294 22.834 13.7 21.312 27.908 8.1187 42.116 24.356 38.564 2.0297 12.686-6.0891 8.6262-73.576 15.73-81.188 39.072-194.85 34.776-36.977 179.94 10.843-16.176-268.66 17.607-34.736 150.5-80.248 116.67-237.69-1.7234-51.209 22.393-21.547 156.16-53.375"/>
+						</svg>
 					</li>
 				</ul>
 				<ul class="tour-scene-hotspot-list">
@@ -276,7 +276,7 @@
 						<button type="button" aria-label="Scene 6" data-tour-scene-trigger="scene-6"></button>
 					</li>
 					<li data-tour-scene-hotspot="1650,870" data-tour-scene-hotspot-tooltip="Popover" data-tour-scene-hotspot-color="red" data-tour-scene-hotspot-required-item-ids="1">
-						<button type="button" popovertarget="sample-tour-popover" popovertargetaction="toggle" aria-label="Popover">
+						<button type="button" popovertarget="sample-tour-article" popovertargetaction="toggle" aria-label="Popover">
 							<svg class="icon" aria-hidden="true">
 								<use xlink:href="#icon-information"></use>
 							</svg>
@@ -350,7 +350,7 @@
 				</ul>
 				<ul class="tour-scene-hotspot-list">
 					<li data-tour-scene-hotspot="560,1620" data-tour-scene-hotspot-tooltip="Demo popover" data-tour-scene-hotspot-rotation="0,0" data-tour-scene-hotspot-color="blue">
-						<button type="button" popovertarget="sample-tour-popover" popovertargetaction="toggle" aria-label="Demo popover">
+						<button type="button" popovertarget="sample-tour-article" popovertargetaction="toggle" aria-label="Demo popover">
 							<svg class="icon" aria-hidden="true">
 								<use xlink:href="#icon-information"></use>
 							</svg>
@@ -430,13 +430,6 @@
 					</svg>
 				</button>
 			</li>
-			<li>
-				<button type="button" aria-label="Overview" title="Overview" popovertarget="sample-tour-overview" popovertargetaction="toggle">
-					<svg class="icon" aria-hidden="true">
-						<use xlink:href="#icon-layers"></use>
-					</svg>
-				</button>
-			</li>
 		</ul>
 		<ul class="tour-history-list">
 			<li>
@@ -453,9 +446,23 @@
 					</svg>
 				</button>
 			</li>
+			<li>
+				<button type="button" aria-label="Scenes" title="Scenes" popovertarget="sample-tour-scene-overview" popovertargetaction="toggle" data-tour-scene-overview-trigger>
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-trail-sign"></use>
+					</svg>
+				</button>
+			</li>
+			<li>
+				<button type="button" aria-label="Pathways" title="Pathways" popovertarget="sample-tour-pathway-overview" popovertargetaction="toggle" data-tour-pathway-overview-trigger>
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-pathway"></use>
+					</svg>
+				</button>
+			</li>
 		</ul>
-		<div id="sample-tour-popover" class="tour-popover" popover="manual" data-tour-popover>
-			<ul class="tour-popover-action-list">
+		<div id="sample-tour-article" class="tour-popover tour-article" popover="manual" data-tour-popover>
+			<ul class="tour-article-action-list">
 				<li>
 					<div class="tour-audio-player" data-audio-player="/assets/sounds/speech.ogg">
 						<ul class="tour-audio-player-control-list">
@@ -481,17 +488,17 @@
 					</div>
 				</li>
 				<li>
-					<button type="button" popovertarget="sample-tour-popover" popovertargetaction="hide" title="Close" aria-label="Close">
+					<button type="button" popovertarget="sample-tour-article" popovertargetaction="hide" title="Close" aria-label="Close">
 						<svg class="icon" aria-hidden="true">
 							<use xlink:href="#icon-close"></use>
 						</svg>
 					</button>
 				</li>
 			</ul>
-			<header class="tour-popover-header">
-				<div class="tour-popover-header-intro">Pellentesque sit amet</div>
+			<header class="tour-article-header">
+				<div class="tour-article-header-intro">Pellentesque sit amet</div>
 				<h1>Lorem ipsum dolor sit amet consectetur adipiscing</h1>
-				<ul class="tour-popover-header-meta-list">
+				<ul class="tour-article-header-meta-list">
 					<li>
 						<svg class="icon" aria-hidden="true">
 							<use xlink:href="#icon-calendar"></use>
@@ -520,100 +527,189 @@
 			<p>Sed at magna auctor, sollicitudin arcu non, mollis nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Fusce porta nibh ac sapien euismod, vel pellentesque dui eleifend. Pellentesque pellentesque porta urna, vel pharetra justo molestie vel. Cras fringilla vel quam sed blandit. Quisque ullamcorper metus eu urna commodo, vitae dictum lorem volutpat. Nulla finibus metus eu nulla aliquam placerat.</p>
 			<h2>Vestibulum lectus quam</h2>
 			<p>Vestibulum ut ante tristique, porttitor nunc quis, mollis dolor. Nam sodales odio nec lorem finibus sollicitudin. Vestibulum vehicula dignissim ex, tempus consequat est accumsan ut. Phasellus rutrum eu nisl eget ullamcorper. Aliquam a ipsum in sem pretium ultricies. Nam ex quam, tincidunt non turpis ut, dignissim sollicitudin neque. Maecenas dapibus quis magna in finibus. Etiam ultrices vestibulum lorem, non congue ante suscipit id. Donec aliquam sapien ut eros ultrices, vel efficitur nulla convallis. Quisque tempus tincidunt enim non luctus. Fusce non interdum nisl. Vestibulum lectus quam, egestas eget tincidunt ut, tincidunt vel felis. </p>
-			<div class="tour-popover-cta">
-				<div class="tour-popover-cta-text">
+			<div class="tour-article-cta">
+				<div class="tour-article-cta-text">
 					<h2>Cras enim erat placerat hendrerit?</h2>
 					<p>Maecenas tempus, diam molestie malesuada fermentum, elit urna finibus justo, at molestie libero erat vestibulum justo.</p>
 				</div>
-				<ul class="tour-popover-cta-action-list button-list">
+				<ul class="tour-article-cta-action-list button-list">
 					<li>
 						<a href="#" class="button button--primary" role="button">Maecenas tempus</a>
 					</li>
 					<li>
-						<button type="button" class="button" popovertarget="sample-tour-popover" popovertargetaction="hide">Back to tour</button>
+						<button type="button" class="button" popovertarget="sample-tour-article" popovertargetaction="hide">Back to tour</button>
 					</li>
 				</ul>
 			</div>
 		</div>
-		<div id="sample-tour-overview" class="tour-overview" popover data-tab data-tour-overview-popover>
-			<div class="tour-overview-triggers" role="tablist">
-				<div class="tour-overview-triggers-group">
-					<button type="button" aria-controls="sample-tour-overview-scenes" role="tab" title="Scenes" aria-label="Scenes" data-tab-trigger>
+		<div id="sample-tour-scene-overview" class="tour-popover tour-overview tour-overview--filter" popover="manual" data-tour-popover data-live-filter>
+			<h2>Scenes</h2>
+			<ul class="tour-overview-action-list">
+				<li>
+					<div class="tour-overview-action-filter">
+						<input type="text" class="form-input" name="sceneSearch" placeholder="Search" data-live-filter-input>
 						<svg class="icon" aria-hidden="true">
-							<use xlink:href="#icon-trail-sign"></use>
+							<use xlink:href="#icon-search"></use>
+						</svg>
+					</div>
+				</li>
+				<li>
+					<button type="button" popovertarget="sample-tour-scene-overview" popovertargetaction="hide" title="Close" aria-label="Close">
+						<svg class="icon" aria-hidden="true">
+							<use xlink:href="#icon-close"></use>
 						</svg>
 					</button>
-					<button type="button" aria-controls="sample-tour-overview-pathways" role="tab" title="Pathways" aria-label="Pathways" data-tab-trigger>
-						<svg class="icon" aria-hidden="true">
-							<use xlink:href="#icon-pathway"></use>
-						</svg>
-					</button>
-					<button type="button" aria-controls="sample-tour-overview-placemarks" role="tab" title="Inventory" aria-label="Inventory" data-tab-trigger>
-						<svg class="icon" aria-hidden="true">
-							<use xlink:href="#icon-briefcase"></use>
-						</svg>
-					</button>
-				</div>
-				<button type="button" popovertarget="sample-tour-overview" popovertargetaction="hide" title="Close" aria-label="Close">
+				</li>
+			</ul>
+			<div class="tour-overview-body">
+				<ul class="tour-overview-scene-list">
+					<li data-live-filter-item>
+						<button type="button" class="tour-overview-scene-list-item-trigger" data-tour-scene-start-trigger="scene-2">
+							<picture>
+								<img src="/images/tour/fields/001-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
+							</picture>
+							<span class="tour-overview-scene-list-item-trigger-label">Scene 2</span>
+						</button>
+						<button type="button" class="tour-overview-scene-list-item-locate-trigger" data-tour-scroll-to-trigger="scene-2" title="Locate on map" aria-label="Locate on map">
+							<svg class="icon" aria-hidden="true">
+								<use xlink:href="#icon-locate"></use>
+							</svg>
+						</button>
+					</li>
+					<li data-live-filter-item>
+						<button type="button" class="tour-overview-scene-list-item-trigger" data-tour-scene-start-trigger="scene-6">
+							<picture>
+								<img src="/images/tour/fields/005-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
+							</picture>
+							<span class="tour-overview-scene-list-item-trigger-label">Scene 6</span>
+						</button>
+						<button type="button" class="tour-overview-scene-list-item-locate-trigger" data-tour-scroll-to-trigger="scene-6" title="Locate on map" aria-label="Locate on map">
+							<svg class="icon" aria-hidden="true">
+								<use xlink:href="#icon-locate"></use>
+							</svg>
+						</button>
+					</li>
+				</ul>
+				<div class="tour-overview-empty-state">
 					<svg class="icon" aria-hidden="true">
-						<use xlink:href="#icon-close"></use>
+						<use xlink:href="#icon-trail-sign"></use>
 					</svg>
-				</button>
+					<span class="heading">No scene found</span>
+					<p>Maiores quaerat exercitationem provident et tempora</p>
+				</div>
 			</div>
-			<div id="sample-tour-overview-scenes" class="tour-overview-panel" role="tabpanel" data-tab-panel>
-				<h2>Scenes</h2>
-				<div class="tour-overview-filter" data-live-filter>
-					<input type="text" name="sceneSearch" id="sceneSearch" class="tour-overview-filter-input form-input" placeholder="Search" data-live-filter-input>
-					<ul class="tour-overview-filter-list tour-overview-scene-list">
-						<li data-live-filter-item>
-							<button type="button" class="is-root-scene" data-tour-scene-start-trigger="scene-1">
-								<picture>
-									<img src="/images/tour/maps/01-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
-								</picture>
-								<span class="tour-overview-scene-list-item-label">Map</span>
-							</button>
-						</li>
-						<li data-live-filter-item>
-							<button type="button" data-tour-scene-start-trigger="scene-2">
+		</div>
+		<div id="sample-tour-pathway-overview" class="tour-popover tour-overview tour-overview--filter" popover="manual" data-tour-popover data-live-filter>
+			<h2>Pathways</h2>
+			<ul class="tour-overview-action-list">
+				<li>
+					<div class="tour-overview-action-filter">
+						<input type="text" class="form-input" name="pathwaySearch" placeholder="Search" data-live-filter-input>
+						<svg class="icon" aria-hidden="true">
+							<use xlink:href="#icon-search"></use>
+						</svg>
+					</div>
+				</li>
+				<li>
+					<button type="button" popovertarget="sample-tour-pathway-overview" popovertargetaction="hide" title="Close" aria-label="Close">
+						<svg class="icon" aria-hidden="true">
+							<use xlink:href="#icon-close"></use>
+						</svg>
+					</button>
+				</li>
+			</ul>
+			<div class="tour-overview-body">
+				<details class="tour-overview-pathway" name="sample-tour-overview-pathway" data-tour-overview-pathway="pathway-1" data-tour-overview-pathway-color="blue" data-live-filter-item>
+					<summary>
+						<svg class="icon" aria-hidden="true">
+							<use xlink:href="#icon-walk"></use>
+						</svg> Lorem ipsum dolor amet
+					</summary>
+					<dl class="tour-overview-pathway-meta-list">
+						<dt>Distance</dt>
+						<dd>15 km</dd>
+						<dt>Duration</dt>
+						<dd>60 minutes</dd>
+						<dt>Level</dt>
+						<dd>Medium</dd>
+					</dl>
+					<ul class="tour-overview-scene-list">
+						<li>
+							<button type="button" class="tour-overview-scene-list-item-trigger" data-tour-scene-start-trigger="scene-2">
 								<picture>
 									<img src="/images/tour/fields/001-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
 								</picture>
-								<span class="tour-overview-scene-list-item-label">Scene 2</span>
+								<span class="tour-overview-scene-list-item-trigger-label">Scene 2</span>
+							</button>
+							<button type="button" class="tour-overview-scene-list-item-locate-trigger" data-tour-scroll-to-trigger="scene-2" title="Locate on map" aria-label="Locate on map">
+								<svg class="icon" aria-hidden="true">
+									<use xlink:href="#icon-locate"></use>
+								</svg>
 							</button>
 						</li>
-						<li data-live-filter-item>
-							<button type="button" data-tour-scene-start-trigger="scene-6">
+						<li>
+							<button type="button" class="tour-overview-scene-list-item-trigger" data-tour-scene-start-trigger="scene-6">
 								<picture>
 									<img src="/images/tour/fields/005-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
 								</picture>
-								<span class="tour-overview-scene-list-item-label">Scene 6</span>
+								<span class="tour-overview-scene-list-item-trigger-label">Scene 6</span>
+							</button>
+							<button type="button" class="tour-overview-scene-list-item-locate-trigger" data-tour-scroll-to-trigger="scene-6" title="Locate on map" aria-label="Locate on map">
+								<svg class="icon" aria-hidden="true">
+									<use xlink:href="#icon-locate"></use>
+								</svg>
 							</button>
 						</li>
 					</ul>
-					<div class="tour-overview-filter-empty-state tour-overview-empty-state">
+				</details>
+				<details class="tour-overview-pathway" name="sample-tour-overview-pathway" data-tour-overview-pathway="pathway-2" data-tour-overview-pathway-color="red" data-live-filter-item>
+					<summary>
 						<svg class="icon" aria-hidden="true">
-							<use xlink:href="#icon-trail-sign"></use>
-						</svg>
-						<span class="heading">No scene found</span>
-						<p>Maiores quaerat exercitationem provident et tempora</p>
-					</div>
-				</div>
-			</div>
-			<div id="sample-tour-overview-pathways" class="tour-overview-panel" role="tabpanel" data-tab-panel>
+							<use xlink:href="#icon-bycicle"></use>
+						</svg> Maecenas eget congue tortor
+					</summary>
+					<dl class="tour-overview-pathway-meta-list">
+						<dt>Distance</dt>
+						<dd>40 km</dd>
+						<dt>Duration</dt>
+						<dd>30 minutes</dd>
+						<dt>Level</dt>
+						<dd>Easy</dd>
+					</dl>
+					<ul class="tour-overview-scene-list">
+						<li>
+							<button type="button" class="tour-overview-scene-list-item-trigger" data-tour-scene-start-trigger="scene-6">
+								<picture>
+									<img src="/images/tour/fields/005-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
+								</picture>
+								<span class="tour-overview-scene-list-item-trigger-label">Scene 6</span>
+							</button>
+							<button type="button" class="tour-overview-scene-list-item-locate-trigger" data-tour-scroll-to-trigger="scene-6" title="Locate on map" aria-label="Locate on map">
+								<svg class="icon" aria-hidden="true">
+									<use xlink:href="#icon-locate"></use>
+								</svg>
+							</button>
+						</li>
+						<li>
+							<button type="button" class="tour-overview-scene-list-item-trigger" data-tour-scene-start-trigger="scene-2">
+								<picture>
+									<img src="/images/tour/fields/001-cover.jpg" loading="lazy" width="720" height="240" alt="Lorem ipsum">
+								</picture>
+								<span class="tour-overview-scene-list-item-trigger-label">Scene 2</span>
+							</button>
+							<button type="button" class="tour-overview-scene-list-item-locate-trigger" data-tour-scroll-to-trigger="scene-2" title="Locate on map" aria-label="Locate on map">
+								<svg class="icon" aria-hidden="true">
+									<use xlink:href="#icon-locate"></use>
+								</svg>
+							</button>
+						</li>
+					</ul>
+				</details>
 				<div class="tour-overview-empty-state">
 					<svg class="icon" aria-hidden="true">
 						<use xlink:href="#icon-pathway"></use>
 					</svg>
-					<span class="heading">No pathways</span>
-					<p>Maiores quaerat exercitationem provident et tempora</p>
-				</div>
-			</div>
-			<div id="sample-tour-overview-inventory" class="tour-overview-panel" role="tabpanel" data-tab-panel>
-				<div class="tour-overview-empty-state">
-					<svg class="icon" aria-hidden="true">
-						<use xlink:href="#icon-briefcase"></use>
-					</svg>
-					<span class="heading">Empty inventory</span>
+					<span class="heading">No pathway found</span>
 					<p>Maiores quaerat exercitationem provident et tempora</p>
 				</div>
 			</div>

@@ -279,6 +279,7 @@ class App {
 		this.#initSteppers();
 		this.#initTours();
 		this.#initTourScrollToTriggers();
+		this.#initTourPathwayControls();
 		this.#initMemoryGames();
 		this.#initQuizzes();
 		this.#initLiveFilters();
@@ -735,20 +736,25 @@ class App {
 				zoomOutTrigger: elem.querySelector("[data-tour-zoom-out-trigger]"),
 				backToRootTrigger: elem.querySelector("[data-tour-back-to-root-trigger]"),
 				fullscreenTrigger: elem.querySelector("[data-tour-fullscreen-trigger]"),
-				initCallback: (tour) => {
-					this.#initTourOverviewPopover(tour);
-				},
 				changeSceneCallback: (tour, scene) => {
-					this.#closeTourOverviewPopover(tour);
 					this.audioManager.play("click");
 					if (scene.id == "scene-1") {
 						this.audioManager.pauseBackgroundAudio("birdChirping");
+						this.#restoreOpenedTourOverview(tour);
 					} else {
 						this.audioManager.playBackgroundAudio("birdChirping");
 					}
 				},
 				popoverOpenedCallback: (tour, event) => {
 					if (!tour.isSceneChanging) this.audioManager.play("flip");
+					this.#resetTourOverviewLiveFilters(event.target);
+				},
+				popoverClosingCallback: (tour, event) => {
+					this.#saveOpenedTourOverview(tour, event.target);
+					const detailsElems = tour.wrapper.querySelectorAll("[data-tour-overview-pathway]");
+					detailsElems.forEach((detailsElem) => {
+						detailsElem.open = false;
+					});
 				},
 				popoverClosedCallback: (tour, event) => {
 					if (!tour.isSceneChanging) this.audioManager.play("flip");
@@ -847,7 +853,7 @@ class App {
 			wrapper: wrapperElem,
 			tileList: wrapperElem.querySelector("[data-tour-scene-tile-list]"),
 			...coordinates,
-			hotspots: hotspots,
+			hotspots: hotspots
 		});
 	}
 
@@ -987,15 +993,18 @@ class App {
 			const triggerElems = tour.wrapper.querySelectorAll("[data-tour-scroll-to-trigger]");
 			triggerElems.forEach((triggerElem) => {
 				const sceneId = triggerElem.getAttribute("data-tour-scroll-to-trigger");
-				const targetElem = tour.wrapper.querySelector(`[data-tour-scene-trigger="${sceneId}"]`)
-				if (targetElem) {
+				const sceneTriggerElem = tour.wrapper.querySelector(`[data-tour-scene-trigger="${sceneId}"]`);
+				if (sceneTriggerElem) {
 					triggerElem.addEventListener("click", (event) => {
+						const additionalY = this.#getTourOpenedOverviewOffset(tour);
 						tour.goBackToRoot();
-						tour.scrollToElem(targetElem);
-						targetElem.focus({
-							focusVisible: true,
-							preventScroll: true
-						});
+						tour.scrollToElem(sceneTriggerElem, "smooth", 0, additionalY);
+						setTimeout(() => {
+							sceneTriggerElem.focus({
+								focusVisible: true,
+								preventScroll: true
+							});
+						}, 50);
 					});
 				}
 			});
@@ -1003,37 +1012,164 @@ class App {
 	}
 
 	/**
-	 * Initializes the overview popover for the tour.
+	 * Initializes controls that toggle the pathways within the tour.
 	 * 
-	 * @param {Tour} tour - The tour whose overview popover is to be initialized.
 	 * @returns {void}
 	 */
-	#initTourOverviewPopover(tour) {
-		const overviewPopover = tour.wrapper.querySelector("[data-tour-overview-popover]");
-		if (overviewPopover && overviewPopover.popover) {
-			tour.meta.set("overviewPopover", overviewPopover);
-			overviewPopover.addEventListener("toggle", (event) => {
-				this.liveFilters.forEach((liveFilter) => {
-					if (overviewPopover.contains(liveFilter.wrapper)) {
-						liveFilter.input.value = "";
-						liveFilter.filter();
-					}
-				});
+	#initTourPathwayControls() {
+		this.tours.forEach((tour) => {
+			const detailsElems = Array.from(tour.wrapper.querySelectorAll("[data-tour-overview-pathway]"));
+			detailsElems.forEach((detailsElem) => {
+				const pathwayId = detailsElem.getAttribute("data-tour-overview-pathway");
+				const pathwayElem = tour.wrapper.querySelector(`[data-tour-scene-pathway="${pathwayId}"]`);
+				if (pathwayElem) {
+					this.#toggleTourPathway(pathwayElem, detailsElem);
+					detailsElem.addEventListener("toggle", (event) => {
+						this.#toggleTourPathway(pathwayElem, detailsElem);
+						if (detailsElem.open) {
+							const parentElem = detailsElem.parentElement.parentElement;
+							this.#scrollToTourPathwayFirstScene(tour, detailsElem);
+							if (parentElem && detailsElem.offsetTop < parentElem.scrollTop) {
+								parentElem.scrollTo({
+									top: detailsElem.offsetTop
+								});
+							}
+						}
+					});
+				}
 			});
+		});
+	}
+
+	/**
+	 * Toggles the tour pathway and its trigger within the tour.
+	 * 
+	 * @param {HTMLElement} pathwayElem - The pathway element to be toggled.
+	 * @param {HTMLDetailsElement} detailsElem - The pathway trigger element to be toggled.
+	 * @returns {void}
+	 */
+	#toggleTourPathway(pathwayElem, detailsElem) {
+		pathwayElem.classList.toggle("is-active", detailsElem.open);
+		detailsElem.classList.toggle("is-active", detailsElem.open);
+	}
+
+	/**
+	 * Scrolls to the hotspot of the first scene in the pathway within the tour.
+	 * 
+	 * @param {Tour} tour - The tour that contains the pathway.
+	 * @param {Element} detailsElem - The pathway trigger element within which the first scene is selected.
+	 * @returns {void}
+	 */
+	#scrollToTourPathwayFirstScene(tour, detailsElem) {
+		const scrollToTriggerElem = detailsElem.querySelector("[data-tour-scroll-to-trigger]");
+		if (scrollToTriggerElem) {
+			const sceneId = scrollToTriggerElem.getAttribute("data-tour-scroll-to-trigger");
+			const sceneTriggerElem = tour.wrapper.querySelector(`[data-tour-scene-trigger="${sceneId}"]`);
+			if (sceneTriggerElem) {
+				const additionalY = this.#getTourOpenedOverviewOffset(tour);
+				tour.scrollToElem(sceneTriggerElem, "smooth", 0, additionalY);
+			}
 		}
 	}
 
 	/**
-	 * Closes the overview popover of the specified tour.
+	 * Retrieves the additional vertical offset applied when scrolling the viewport to an element while an overview popover is open.
 	 * 
-	 * @param {Tour} tour - The tour whose overview popover is to be closed.
+	 * @param {Tour} tour - The tour that contains the open overview popover.
+	 * @returns {number} The additional vertical offset.
+	 */
+	#getTourOpenedOverviewOffset(tour) {
+		const overview = this.#getTourOpenOverview(tour);
+		if (overview && window.matchMedia(App.breakpoints.small).matches) {
+			return overview.wrapper.offsetHeight * 0.5;
+		}
+		return 0;
+	}
+
+	/**
+	 * Retrieves the first open overview popover within the specified tour.
+	 * 
+	 * @param {Tour} tour - The tour within which to retrieve the first open overview popover.
+	 * @returns {TourPopover|undefined} The first open overview popover, or `undefined` if no open overview popover is found.
+	 */
+	#getTourOpenOverview(tour) {
+		return tour.popovers.find((popover) => {
+			const isOverview = popover.wrapper.classList.contains("tour-overview");
+			const isOpen = popover.wrapper.matches(":popover-open");
+			return isOverview && isOpen;
+		});
+	}
+
+	/**
+	 * Saves the currently open tour popover if its type is overview so it can be retrieved later.
+	 * 
+	 * @param {Tour} tour - The tour in which the popover is open.
+	 * @param {HTMLElement} popoverElem - The open popover element to be saved.
 	 * @returns {void}
 	 */
-	#closeTourOverviewPopover(tour) {
-		const overviewPopover = tour.meta.get("overviewPopover");
-		if (overviewPopover) {
-			tour.meta.get("overviewPopover").hidePopover();
+	#saveOpenedTourOverview(tour, popoverElem) {
+		if (popoverElem.classList.contains("tour-overview") && tour.isSceneChanging) {
+			const openDetailElems = tour.wrapper.querySelectorAll("[data-tour-overview-pathway]:open");
+			tour.meta.set("openedOverview", popoverElem);
+			tour.meta.set("scrollLeft", tour.viewport.scrollLeft);
+			tour.meta.set("scrollTop", tour.viewport.scrollTop);
+			tour.meta.set("popoverScrollTop", popoverElem.scrollTop);
+			tour.meta.set("openDetailElems", openDetailElems);
 		}
+	}
+
+	/**
+	 * Restores the previously saved tour overview popover.
+	 * 
+	 * @param {Tour} tour - The tour containing the previously saved overview popover.
+	 * @returns {void}
+	 */
+	#restoreOpenedTourOverview(tour) {
+		/** @type {HTMLElement|undefined} */
+		const overviewElem = tour.meta.get("openedOverview");
+		/** @type {number|undefined} */
+		const scrollLeft = tour.meta.get("scrollLeft");
+		/** @type {number|undefined} */
+		const scrollTop = tour.meta.get("scrollTop");
+		/** @type {number|undefined} */
+		const popoverScrollTop = tour.meta.get("popoverScrollTop");
+		/** @type {NodeList|undefined} */
+		const openDetailElems = tour.meta.get("openDetailElems");
+		if (overviewElem && overviewElem.popover) {
+			tour.wrapper.classList.add("has-restoring-overview");
+			overviewElem.classList.add("is-restoring");
+			if (openDetailElems) {
+				openDetailElems.forEach((detailsElem) => detailsElem.open = true);
+			}
+			overviewElem.addEventListener("toggle", (event) => {
+				if (scrollLeft) tour.viewport.scrollLeft = scrollLeft;
+				if (scrollTop) tour.viewport.scrollTop = scrollTop;
+				if (popoverScrollTop) overviewElem.scrollTop = popoverScrollTop;
+				tour.wrapper.classList.remove("has-restoring-overview");
+				overviewElem.classList.remove("is-restoring");
+			}, { once: true });
+			overviewElem.showPopover();
+		}
+		tour.meta.delete("openedOverview");
+		tour.meta.delete("scrollLeft");
+		tour.meta.delete("scrollTop");
+		tour.meta.delete("popoverScrollTop");
+		tour.meta.delete("openDetailElems");
+	}
+
+	/**
+	 * Resets the live filter within the specified tour overview popover.
+	 * 
+	 * @param {HTMLElement} popoverElem - The tour overview popover whose live filter is reset.
+	 * @returns {void}
+	 */
+	#resetTourOverviewLiveFilters(popoverElem) {
+		this.liveFilters.forEach((liveFilter) => {
+			if (popoverElem.contains(liveFilter.wrapper)) {
+				liveFilter.input.value = "";
+				liveFilter.filter();
+			}
+		});
 	}
 
 	/**

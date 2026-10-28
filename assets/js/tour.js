@@ -155,7 +155,7 @@ class Tour {
 	 * 
 	 * @type {string}
 	 */
-	hasOpenedPopoverClass = "has-opened-popover";
+	hasOpenPopoverClass = "has-open-popover";
 
 	/**
 	 * The class that is added to the audio player trigger while its audio is playing.
@@ -172,11 +172,32 @@ class Tour {
 	hasLoadedAudioPlayerClass = "has-loaded-audio";
 
 	/**
+	 * The class that is added to the wrapper before a scene is panned for the first time after it is selected.
+	 * 
+	 * @type {string}
+	 */
+	isStaticClass = "is-static";
+
+	/**
 	 * The name of the attribute added to the wrapper whose value contains the number of scenes within the history.
 	 * 
 	 * @type {string}
 	 */
 	historyCountAttribute = "data-tour-history-count";
+
+	/**
+	 * The name of the attribute added to the wrapper whose value contains the type of the selected scene.
+	 * 
+	 * @type {string}
+	 */
+	sceneTypeAttribute = "data-tour-scene-type";
+
+	/**
+	 * The name of the attribute added to the wrapper whose value contains the orientation of the selected scene.
+	 * 
+	 * @type {string}
+	 */
+	sceneOrientationAttribute = "data-tour-scene-orientation";
 
 	/**
 	 * Indicates whether the wheel zoom is enabled only if the ctrl key is pressed.
@@ -403,6 +424,20 @@ class Tour {
 	isPinching = false;
 
 	/**
+	 * The time of the last mouse release.
+	 * 
+	 * @type {number|null}
+	 */
+	lastClick = null;
+
+	/**
+	 * The ID of the button that was pressed at the last mouse release.
+	 * 
+	 * @type {number|null}
+	 */
+	lastClickButton = null;
+
+	/**
 	 * The selected scene.
 	 * 
 	 * @type {TourScene|null}
@@ -500,10 +535,13 @@ class Tour {
 	 * @param {string} options.isPanningClass - The class that is added to the wrapper while the selected scene is being panned.
 	 * @param {string} options.isPinchingClass - The class that is added to the wrapper while the selected scene is being pinched.
 	 * @param {string} options.hasFullscreenSupportClass - The class that is added to the wrapper when the fullscreen API is supported by the browser.
-	 * @param {string} options.hasOpenedPopoverClass - The class that is added to the wrapper while a popover is open.
+	 * @param {string} options.hasOpenPopoverClass - The class that is added to the wrapper while a popover is open.
 	 * @param {string} options.isAudioPlayingClass - The class that is added to the audio player trigger while its audio is playing.
 	 * @param {string} options.hasLoadedAudioPlayerClass - The class that is added to the wrapper while the audio player has loaded audio.
+	 * @param {string} options.isStaticClass - The class that is added to the wrapper before a scene is panned for the first time after it is selected.
 	 * @param {string} options.historyCountAttribute - The name of the attribute added to the wrapper whose value contains the number of scenes within the history.
+	 * @param {string} options.sceneTypeAttribute - The name of the attribute added to the wrapper whose value contains the type of the selected scene.
+	 * @param {string} options.sceneOrientationAttribute - The name of the attribute added to the wrapper whose value contains the orientation of the selected scene.
 	 * @param {boolean} options.ctrlWheel - Indicates whether the wheel zoom is enabled only if the ctrl key is pressed.
 	 * @param {boolean} options.storeInventory - Indicates whether to store the inventory in local storage rather than in memory.
 	 * @param {Map<string,any>} options.meta - Custom metadata related to the tour.
@@ -573,10 +611,13 @@ class Tour {
 		if ("isPanningClass" in options) this.isPanningClass = options.isPanningClass;
 		if ("isPinchingClass" in options) this.isPinchingClass = options.isPinchingClass;
 		if ("hasFullscreenSupportClass" in options) this.hasFullscreenSupportClass = options.hasFullscreenSupportClass;
-		if ("hasOpenedPopoverClass" in options) this.hasOpenedPopoverClass = options.hasOpenedPopoverClass;
+		if ("hasOpenPopoverClass" in options) this.hasOpenPopoverClass = options.hasOpenPopoverClass;
 		if ("isAudioPlayingClass" in options) this.isAudioPlayingClass = options.isAudioPlayingClass;
 		if ("hasLoadedAudioPlayerClass" in options) this.hasLoadedAudioPlayerClass = options.hasLoadedAudioPlayerClass;
+		if ("isStaticClass" in options) this.isStaticClass = options.isStaticClass;
 		if ("historyCountAttribute" in options) this.historyCountAttribute = options.historyCountAttribute;
+		if ("sceneTypeAttribute" in options) this.sceneTypeAttribute = options.sceneTypeAttribute;
+		if ("sceneOrientationAttribute" in options) this.sceneOrientationAttribute = options.sceneOrientationAttribute;
 		if ("ctrlWheel" in options) this.ctrlWheel = options.ctrlWheel;
 		if ("storeInventory" in options) this.storeInventory = options.storeInventory;
 		if ("meta" in options) this.meta = options.meta;
@@ -995,6 +1036,30 @@ class Tour {
 	}
 
 	/**
+	 * Zooms the selected scene to the next zoom level while keeping the X and Y points stationary during the zoom.
+	 * 
+	 * @param {MouseEvent} event - The event to be handled.
+	 * @returns {void}
+	 */
+	#anchorZoomIn(event) {
+		if (!(this.#selectedScene instanceof TourMapScene)) return;
+		this.#selectedScene.anchorZoomIn(this, event.x, event.y);
+		this.#toggleZoomTriggers(...this.#selectedScene.zoomLimits);
+	}
+
+	/**
+	 * Zooms the selected scene to previous next zoom level while keeping the X and Y points stationary during the zoom.
+	 * 
+	 * @param {PointerEvent} event - The event to be handled.
+	 * @returns {void}
+	 */
+	#anchorZoomOut(event) {
+		if (!(this.#selectedScene instanceof TourMapScene)) return;
+		this.#selectedScene.anchorZoomOut(this, event.x, event.y);
+		this.#toggleZoomTriggers(...this.#selectedScene.zoomLimits);
+	}
+
+	/**
 	 * Locks the wheel zoom temporary to prevent zooming too quickly on touchpads.
 	 * 
 	 * @returns {void}
@@ -1110,7 +1175,7 @@ class Tour {
 	 * @returns {void}
 	 */
 	#isPopoverOpen(event) {
-		this.wrapper.classList.add(this.hasOpenedPopoverClass);
+		this.wrapper.classList.add(this.hasOpenPopoverClass);
 		if (typeof(this.popoverOpenedCallback) == "function") this.popoverOpenedCallback(this, event);
 	}
 
@@ -1121,7 +1186,7 @@ class Tour {
 	 * @returns {void}
 	 */
 	#isPopoverClosed(event) {
-		this.wrapper.classList.remove(this.hasOpenedPopoverClass);
+		this.wrapper.classList.remove(this.hasOpenPopoverClass);
 		if (typeof(this.popoverClosedCallback) == "function") this.popoverClosedCallback(this, event);
 	}
 
@@ -1186,6 +1251,28 @@ class Tour {
 	}
 
 	/**
+	 * Executes after the mouse button is released.
+	 * 
+	 * @param {MouseEvent} event - The event to be handled.
+	 * @returns {void}
+	 */
+	#isMouseUp(event) {
+		const sameButton = event.button === this.lastClickButton;
+		if (this.lastClick && Date.now() - this.lastClick < 300 && sameButton) {
+			this.lastClick = null;
+			this.lastClickButton = null;
+			if (event.button == 2) {
+				this.#anchorZoomOut(event);
+			} else if (event.button === 0) {
+				this.#anchorZoomIn(event);
+			}
+		} else {
+			this.lastClick = Date.now();
+			this.lastClickButton = event.button;
+		}
+	}
+
+	/**
 	 * Adds event listeners related to the tour.
 	 * 
 	 * @returns {void}
@@ -1196,6 +1283,8 @@ class Tour {
 		this.viewport.addEventListener("wheel", this);
 		this.viewport.addEventListener("pointerdown", this, { passive: true });
 		this.viewport.addEventListener("touchstart", this, { passive: true });
+		this.viewport.addEventListener("mouseup", this);
+		this.viewport.addEventListener("contextmenu", this);
 		document.addEventListener("pointerup", this, { passive: true });
 		document.addEventListener("pointermove", this, { passive: true });
 		document.addEventListener("touchmove", this, { passive: true });
@@ -1253,8 +1342,14 @@ class Tour {
 					this.toggleFullscreen();
 				}
 				break;
+			case "mouseup":
+				this.#isMouseUp(event);
+				break;
 			case "wheel":
 				this.#wheelZoom(event);
+				break;
+			case "contextmenu":
+				event.preventDefault();
 				break;
 			case "pointermove":
 				this.#panMove(event);
@@ -1390,6 +1485,13 @@ class TourScene {
 	isVerticalClass = "is-vertical";
 
 	/**
+	 * Custom metadata related to the scene.
+	 * 
+	 * @type {Map<string,any>}
+	 */
+	meta = new Map();
+
+	/**
 	 * Callback function that is called after the scene has been initialized.
 	 * 
 	 * @type {function(TourScene):void|null}
@@ -1477,6 +1579,7 @@ class TourScene {
 	 * @param {string} options.isSelectedClass - The class that is added to the wrapper when the scene is selected.
 	 * @param {string} options.isLoadedClass - The class that is added to the wrapper when the image tiles within the scene are loaded.
 	 * @param {string} options.isVerticalClass - The class that is added to the wrapper when the scene is vertical rather than horizontal.
+	 * @param {Map<string,any>} options.meta - Custom metadata related to the scene.
 	 * @param {function(TourScene):void|null} options.initCallback - Callback function that is called after the scene has been initialized.
 	 * @param {function(TourScene,Tour):void|null} options.selectCallback - Callback function that is called after the scene is selected.
 	 * @param {function(TourScene,Tour):void|null} options.deselectCallback - Callback function that is called after the scene is deselected.
@@ -1508,6 +1611,7 @@ class TourScene {
 		if ("isSelectedClass" in options) this.isSelectedClass = options.isSelectedClass;
 		if ("isLoadedClass" in options) this.isLoadedClass = options.isLoadedClass;
 		if ("isVerticalClass" in options) this.isVerticalClass = options.isVerticalClass;
+		if ("meta" in options) this.meta = options.meta;
 		if ("initCallback" in options) this.initCallback = options.initCallback;
 		if ("selectCallback" in options) this.selectCallback = options.selectCallback;
 		if ("deselectCallback" in options) this.deselectCallback = options.deselectCallback;
@@ -1526,6 +1630,9 @@ class TourScene {
 	 * @returns {void}
 	 */
 	select(tour, overrides = new Map()) {
+		const orientation = this.isVertical ? "vertical" : "horizontal";
+		tour.wrapper.setAttribute(tour.sceneOrientationAttribute, orientation);
+		tour.wrapper.classList.add(tour.isStaticClass);
 		this.wrapper.classList.add(this.isSelectedClass);
 		this.#setApectRatio();
 		this.#loadImageTiles();
@@ -1538,6 +1645,7 @@ class TourScene {
 	 * @returns {void}
 	 */
 	deselect(tour) {
+		tour.wrapper.removeAttribute(tour.sceneOrientationAttribute);
 		this.wrapper.style.removeProperty(this.aspectRatioCSSVariable);
 		this.wrapper.classList.remove(this.isLoadedClass);
 		this.wrapper.classList.remove(this.isSelectedClass);
@@ -1575,6 +1683,7 @@ class TourScene {
 		const panCurrY = event.pageY - tour.viewport.offsetTop;
 		const panCurrScrollLeft = panCurrX - this.#panStartX;
 		const panCurrScrollTop = panCurrY - this.#panStartY;
+		tour.wrapper.classList.remove(tour.isStaticClass);
 		tour.viewport.scrollTo({
 			left: this.#panStartScrollLeft - panCurrScrollLeft,
 			top: this.#panStartScrollTop - panCurrScrollTop,
@@ -1874,6 +1983,7 @@ class TourMapScene extends TourScene {
 	 * @param {number} options.offsetX - The relative horizontal offset in percent to which the scene is scrolled by default.
 	 * @param {number} options.offsetY - The relative vertical offset in percent to which the scene is scrolled by default.
 	 * @param {string} options.zoomLevelAttribute - The name of the attribute added to the wrapper whose value contains the current zoom level.
+	 * @param {Map<string,any>} options.meta - Custom metadata related to the scene.
 	 * @param {function(TourMapScene):void|null} options.initCallback - Callback function that is called after the scene has been initialized.
 	 * @param {function(TourMapScene,Tour):void|null} options.selectCallback - Callback function that is called after the scene is selected.
 	 * @param {function(TourMapScene,Tour):void|null} options.deselectCallback - Callback function that is called after the scene is deselected.
@@ -1922,6 +2032,7 @@ class TourMapScene extends TourScene {
 		const offsetX = overrides.get("offsetX") ?? this.offsetX;
 		const offsetY = overrides.get("offsetY") ?? this.offsetY;
 		this.zoomTo(tour, zoomLevel, true);
+		tour.wrapper.setAttribute(tour.sceneTypeAttribute, "map");
 		tour.viewport.scrollTo({
 			left: this.convertToXScroll(offsetX, tour.viewport),
 			top: this.convertToYScroll(offsetY, tour.viewport)
@@ -1937,6 +2048,7 @@ class TourMapScene extends TourScene {
 	 */
 	deselect(tour) {
 		super.deselect(tour);
+		tour.wrapper.removeAttribute(tour.sceneTypeAttribute);
 		this.wrapper.removeAttribute(this.zoomLevelAttribute);
 		if (typeof(this.deselectCallback) == "function") this.deselectCallback(this, tour);
 	}
@@ -2011,6 +2123,30 @@ class TourMapScene extends TourScene {
 			left: newMapAbsX - (viewport.offsetWidth * viewRelX),
 			top: newMapAbsY - (viewport.offsetHeight * viewRelY)	
 		});
+	}
+
+	/**
+	 * Zooms to the next zoom level while keeping the X and Y points stationary during the zoom.
+	 * 
+	 * @param {Tour} tour - The tour to which the scene belongs.
+	 * @param {number} x - The X coordinate to keep stationary during the zoom.
+	 * @param {number} y - The Y coordinate to keep stationary during the zoom.
+	 * @returns {void}
+	 */
+	anchorZoomIn(tour, x, y) {
+		this.anchorZoomTo(tour, this.#currentZoomLevel + 1, x, y);
+	}
+
+	/**
+	 * Zooms to the previous zoom level while keeping the X and Y points stationary during the zoom.
+	 * 
+	 * @param {Tour} tour - The tour to which the scene belongs.
+	 * @param {number} x - The X coordinate to keep stationary during the zoom.
+	 * @param {number} y - The Y coordinate to keep stationary during the zoom.
+	 * @returns {void}
+	 */
+	anchorZoomOut(tour, x, y) {
+		this.anchorZoomTo(tour, this.#currentZoomLevel - 1, x, y);
 	}
 
 	/**
@@ -2165,6 +2301,7 @@ class TourFieldScene extends TourScene {
 	 * @param {string} options.isLoadedClass - The class that is added to the wrapper when the image tiles within the scene are loaded.
 	 * @param {string} options.isVerticalClass - The class that is added to the wrapper when the scene is vertical rather than horizontal.
 	 * @param {number} options.offset - The relative horizontal or vertical offset in percent to which the scene is scrolled by default.
+	 * @param {Map<string,any>} options.meta - Custom metadata related to the scene.
 	 * @param {function(TourFieldScene):void|null} options.initCallback - Callback function that is called after the scene has been initialized.
 	 * @param {function(TourFieldScene,Tour):void|null} options.selectCallback - Callback function that is called after the scene is selected.
 	 * @param {function(TourFieldScene,Tour):void|null} options.deselectCallback - Callback function that is called after the scene is deselected.
@@ -2195,6 +2332,7 @@ class TourFieldScene extends TourScene {
 	select(tour, overrides = new Map()) {
 		super.select(tour);
 		const offset = overrides.get("offset") ?? this.offset;
+		tour.wrapper.setAttribute(tour.sceneTypeAttribute, "field");
 		tour.viewport.scrollTo({
 			left: this.convertToXScroll(offset, tour.viewport),
 			top: this.convertToYScroll(offset, tour.viewport)
@@ -2210,6 +2348,7 @@ class TourFieldScene extends TourScene {
 	 */
 	deselect(tour) {
 		super.deselect(tour);
+		tour.wrapper.removeAttribute(tour.sceneTypeAttribute);
 		if (typeof(this.deselectCallback) == "function") this.deselectCallback(this, tour);
 	}
 
