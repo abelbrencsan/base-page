@@ -8,9 +8,9 @@
 class LazyLoadDetector {
 
 	/**
-	 * The image that is detected by the lazy load detector when it is loaded.
+	 * The image or video that is detected by the lazy load detector when it is loaded.
 	 * 
-	 * @type {HTMLImageElement}
+	 * @type {HTMLImageElement|HTMLVideoElement}
 	 */
 	element;
 
@@ -39,7 +39,7 @@ class LazyLoadDetector {
 	 * Creates a lazy load detector.
 	 * 
 	 * @param {Object} options
-	 * @param {HTMLImageElement} options.element - The image that is detected by the lazy load detector when it is loaded.
+	 * @param {HTMLImageElement|HTMLVideoElement} options.element - The image or video that is detected by the lazy load detector when it is loaded.
 	 * @param {string} options.isLoadedclassName - The class that is added to the element after it has been loaded.
 	 * @param {function(LazyLoadDetector):void|null} options.initCallback - Callback function that is called after the lazy load detector has been initialized.
 	 * @param {function(LazyLoadDetector):void|null} options.isLoadedCallback - Callback function that is called after the element has been loaded.
@@ -48,8 +48,8 @@ class LazyLoadDetector {
 	constructor(options) {
 
 		// Test required options
-		if (!(options.element instanceof HTMLImageElement)) {
-			throw "Lazy load detector \"element\" must be an `HTMLImageElement`";
+		if (!(options.element instanceof HTMLImageElement) && !(options.element instanceof HTMLVideoElement)) {
+			throw "Lazy load detector \"element\" must be an `HTMLImageElement` or an `HTMLVideoElement`";
 		}
 
 		// Set fields from options
@@ -61,7 +61,9 @@ class LazyLoadDetector {
 
 		// Initialize the lazy load detector
 		this.handleEvent = (event) => this.#handleEvents(event);
-		if (this.element.complete) {
+		if (this.element instanceof HTMLImageElement && this.element.complete) {
+			this.#isLoaded();
+		} else if (this.element instanceof HTMLVideoElement && this.element.readyState == 4) {
 			this.#isLoaded();
 		} else {
 			this.#addEvents();
@@ -86,7 +88,11 @@ class LazyLoadDetector {
 	 * @returns {void}
 	 */
 	#addEvents() {
-		this.element.addEventListener("load", this);
+		if (this.element instanceof HTMLImageElement) {
+			this.element.addEventListener("load", this);
+		} else {
+			this.element.addEventListener("canplaythrough", this);
+		}
 	}
 
 	/**
@@ -95,7 +101,11 @@ class LazyLoadDetector {
 	 * @returns {void}
 	 */
 	#removeEvents() {
-		this.element.removeEventListener("load", this);
+		if (this.element instanceof HTMLImageElement) {
+			this.element.removeEventListener("load", this);
+		} else {
+			this.element.removeEventListener("canplaythrough", this);
+		}
 	}
 
 	/**
@@ -107,6 +117,9 @@ class LazyLoadDetector {
 	#handleEvents(event) {
 		switch (event.type) {
 			case "load":
+				this.#isLoaded(event);
+				break;
+			case "canplaythrough":
 				this.#isLoaded(event);
 				break;
 		}

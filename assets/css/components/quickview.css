@@ -9,7 +9,6 @@ div.quickview[popover]:popover-open {
 	--quickview-close-button-bg-color: var(--palette-secondary-bg-color);
 	--quickview-close-button-bg-hover-color: var(--palette-secondary-bg-hover-color);
 	--quickview-close-button-fg-color: var(--palette-secondary-fg-color);
-	--quickview-toggle-transition: var(--toggle-transition);
 	background-color: var(--bg-color);
 	border-radius: var(--border-radius);
 	border: none;
@@ -25,7 +24,7 @@ div.quickview[popover]:popover-open {
 	padding: 0;
 	top: auto;
 	transform: translate3d(0, 0, 0);
-	transition: transform var(--quickview-toggle-transition), opacity var(--quickview-toggle-transition);
+	transition: transform var(--toggle-transition), opacity var(--toggle-transition);
 	width: 90%;
 
 	div.image {

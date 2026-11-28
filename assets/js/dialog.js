@@ -50,6 +50,13 @@ class Dialog {
 	isCloseable = true;
 
 	/**
+	 * Indicates whether the dialog can be opened.
+	 * 
+	 * @type {boolean}
+	 */
+	isEnabled = true;
+
+	/**
 	 * Custom classes to be added to the dialog.
 	 * 
 	 * @type {string[]}
@@ -243,6 +250,7 @@ class Dialog {
 	 * @param {string} options.description - The alternate text description added to the image.
 	 * @param {boolean} options.isCancellable - Indicates whether the dialog is cancellable.
 	 * @param {boolean} options.isCloseable - Indicates whether the dialog is closeable.
+	 * @param {boolean} options.isEnabled - Indicates whether the dialog can be opened.
 	 * @param {string[]} options.customClasses - Custom classes to be added to the dialog.
 	 * @param {string} options.dialogClass - The class that is added to the dialog.
 	 * @param {string} options.triggerClass - The class that is added to the trigger.
@@ -303,6 +311,7 @@ class Dialog {
 	open() {
 		if (this == Dialog.activeInstance) return;
 		if (typeof(this.beforeOpenCallback) == "function") this.beforeOpenCallback(this);
+		if (!this.isEnabled) return;
 		Dialog.closeActiveInstance();
 		Dialog.activeInstance = this;
 		this.triggers.forEach((trigger) => {

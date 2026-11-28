@@ -9,7 +9,7 @@ nav.context-nav {
 	background-color: var(--border-bg-color);
 	border-radius: var(--border-radius);
 	margin-bottom: var(--element-margin);
-	padding: calc(var(--box-padding) * 1);
+	padding: var(--box-padding);
 
 	> ul {
 		display: grid;

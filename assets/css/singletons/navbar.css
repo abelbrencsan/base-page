@@ -9,8 +9,6 @@ header.navbar {
 	--navbar-offset-bg-color: var(--scheme-dark-bg-color);
 	--navbar-offset-fg-color: var(--scheme-dark-fg-color);
 	--navbar-offset-link-color: var(--scheme-dark-link-color);
-	--navbar-offset-toggle-transition: var(--toggle-transition);
-	--navbar-subnav-transition: var(--transition);
 	--navbar-z-index: 1000;
 	align-items: center;
 	background-color: var(--border-bg-color);
@@ -137,7 +135,7 @@ header.navbar {
 				&.is-opened {
 					opacity: 1;
 					transform: translate3d(0, 0, 0);
-					transition: visibility var(--navbar-subnav-transition), transform var(--navbar-subnav-transition), opacity var(--navbar-subnav-transition);
+					transition: visibility var(--transition), transform var(--transition), opacity var(--transition);
 					visibility: visible;
 
 					@media (prefers-reduced-motion) {
@@ -218,7 +216,7 @@ header.navbar {
 				right: 0;
 				top: 0;
 				transform: translate3d(0, 0, 0);
-				transition: transform var(--navbar-offset-toggle-transition), opacity var(--navbar-offset-toggle-transition);
+				transition: transform var(--toggle-transition), opacity var(--toggle-transition);
 				width: 22rem;
 
 				&::backdrop {
@@ -305,7 +303,7 @@ header.navbar {
 						transform: none;
 
 						> li {
-							animation: navbar-subnav-sweep var(--navbar-subnav-transition);
+							animation: navbar-subnav-sweep var(--transition);
 
 							@media (prefers-reduced-motion) {
 								animation: none;

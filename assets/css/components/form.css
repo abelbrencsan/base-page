@@ -89,7 +89,6 @@ select.form-input {
 
 /* Form control component prototype */
 label.form-control {
-	--form-control-switch-transition: 200ms ease;
 	-webkit-user-select: none;
 	display: inline-flex;
 	user-select: none;
@@ -161,7 +160,7 @@ label.form-control {
 			border-radius: 0.75rem;
 			height: 1.5rem;
 			position: relative;
-			transition: background-color var(--form-control-switch-transition), opacity var(--form-control-switch-transition);
+			transition: background-color var(--transition), opacity var(--transition);
 			width: 3rem;
 
 			&:before {
@@ -172,7 +171,7 @@ label.form-control {
 				left: 0.2rem;
 				position: absolute;
 				top: 0.2rem;
-				transition: transform var(--form-control-switch-transition);
+				transition: transform var(--transition);
 				width: 1.1rem;
 			}
 

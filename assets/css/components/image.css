@@ -7,8 +7,6 @@
 /* Image component prototype */
 div.image, a.image {
 	--image-bg-color: #333333;
-	--image-cover-transition: var(--transition);
-	--image-lazy-load-transition: 1000ms ease;
 	background-color: var(--image-bg-color);
 	border-radius: var(--border-radius);
 	display: block;
@@ -23,7 +21,7 @@ div.image, a.image {
 
 		&[loading=lazy] {
 			opacity: 0;
-			transition: opacity var(--image-lazy-load-transition);
+			transition: opacity var(--lazy-load-transition);
 
 			&.is-loaded {
 				opacity: 1;
@@ -94,7 +92,7 @@ a.image {
 			opacity: 0;
 			position: absolute;
 			top: 0;
-			transition: opacity var(--image-cover-transition);
+			transition: opacity var(--transition);
 			width: 100%;
 		}
 
@@ -110,7 +108,7 @@ a.image {
 				left: 0;
 				position: absolute;
 				top: 0;
-				transition: background-size var(--image-cover-transition);
+				transition: background-size var(--transition);
 				width: 100%;
 			}
 		}

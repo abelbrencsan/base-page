@@ -74,6 +74,7 @@
 	--box-shadow: 0 0 4px rgba(0, 0, 0, 0.075);
 
 	/* Transitions */
+	--lazy-load-transition: 1000ms ease;
 	--toggle-transition: 300ms ease;
 	--transition-duration: 200ms;
 	--transition: var(--transition-duration) ease;

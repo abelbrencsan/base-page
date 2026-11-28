@@ -131,7 +131,7 @@ class IndexPage extends Page {
 	 * @param {IndexPageOptions} options - The configurations for the index page.
 	 * @returns {Page}
 	 */  
-	constructor(options) {
+	constructor(options = {}) {
 		super(options);
 		this.#initHomeSlider();
 		this.#initFinanceCalculator();

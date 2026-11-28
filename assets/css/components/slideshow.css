@@ -6,14 +6,12 @@
 
 /* Slideshow component prototype */
 dialog.slideshow.dialog {
-	--slideshow-image-transition: var(--transition);
 	background-color: transparent;
 	box-shadow: none;
 	height: auto;
 	max-height: 100%;
 	max-width: 100%;
 	padding: 0;
-	width: 100%;
 	width: auto;
 
 	form.dialog-close-form {
@@ -50,7 +48,7 @@ dialog.slideshow.dialog {
 
 						&[loading=lazy] {
 							opacity: 0;
-							transition: opacity var(--slideshow-image-transition);
+							transition: opacity var(--transition);
 
 							&.is-loaded {
 								opacity: 1;

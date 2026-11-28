@@ -6,7 +6,6 @@
 
 /* Notice list component prototype */
 ul.notice-list {
-	--notice-list-transition: 300ms ease;
 	list-style: none;
 	margin-bottom: 0;
 	padding-left: 0;
@@ -19,7 +18,7 @@ ul.notice-list {
 		opacity: 1;
 		padding: calc(var(--box-padding) * 0.5) calc(var(--box-padding) - 12px) calc(var(--box-padding) * 0.5) var(--box-padding);
 		transform: translate3d(0, 0, 0);
-		transition: opacity var(--notice-list-transition), transform var(--notice-list-transition);
+		transition: opacity var(--toggle-transition), transform var(--toggle-transition);
 
 		div.notice-list-item-wrapper {
 			align-items: center;
@@ -67,7 +66,7 @@ ul.notice-list {
 		}
 
 		@media (prefers-reduced-motion) {
-			transition: opacity var(--notice-list-transition);
+			transition: opacity var(--toggle-transition);
 
 			&.is-dismissing {
 				transform: none;

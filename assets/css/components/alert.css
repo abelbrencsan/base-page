@@ -8,7 +8,6 @@
 div.alert[popover]:popover-open {
 	--alert-bg-color: var(--link-color);
 	--alert-fg-color: var(--bg-color);
-	--alert-transition: var(--transition);
 	align-items: center;
 	background-color: var(--alert-bg-color);
 	border-radius: var(--border-radius);
@@ -24,7 +23,7 @@ div.alert[popover]:popover-open {
 	right: var(--grid-gap);
 	top: auto;
 	transform: translate3d(3rem, 0, 0);
-	transition: transform var(--alert-transition);
+	transition: transform var(--transition);
 	width: 20rem;
 
 	p {

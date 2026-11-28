@@ -107,6 +107,13 @@ class Validator {
 	hasInvalidCallback = null;
 
 	/**
+	 * Indicates whether the form is currently being submitted.
+	 * 
+	 * @type {boolean}
+	 */
+	#isSubmitting = false;
+
+	/**
 	 * Creates a validator.
 	 * 
 	 * @param {Object} options
@@ -354,8 +361,13 @@ class Validator {
 							event.preventDefault();
 						}
 					} else {
-						this.disableSubmitButtons();
-						if (typeof(this.submitCallback) == "function") this.submitCallback(this);
+						if (this.#isSubmitting) {
+							event.preventDefault();
+						} else {
+							this.#isSubmitting = true;
+							this.disableSubmitButtons();
+							if (typeof(this.submitCallback) == "function") this.submitCallback();
+						}
 					}
 				} 
 				break;

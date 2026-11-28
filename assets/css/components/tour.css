@@ -8,13 +8,11 @@
 div.tour {
 	--tour-aside-width: 28rem;
 	--tour-bg-color: #333333;
-	--tour-toggle-transition: var(--toggle-transition);
 	background-color: var(--bg-color);
-	height: calc(100vh - var(--navbar-height));
 	height: 100vh;
 	margin: 0 0 var(--element-margin) auto;
 	position: relative;
-	transition: padding var(--tour-toggle-transition);
+	transition: padding var(--toggle-transition);
 
 	div.tour-viewport {
 		-webkit-user-select: none;
@@ -210,7 +208,7 @@ div.tour {
 		bottom: calc(var(--grid-gap) * 0.5);
 		left: 50%;
 		transform: translate3d(-50%, 0, 0);
-		transition: left var(--tour-toggle-transition);
+		transition: left var(--toggle-transition);
 
 		> li {
 
@@ -267,7 +265,7 @@ div.tour {
 		position: absolute;
 		top: calc(var(--element-height) * 3);
 		transform: translate3d(-50%, 0, 0);
-		transition: left var(--tour-toggle-transition);
+		transition: left var(--toggle-transition);
 		width: calc(var(--element-height) * 3);
 	}
 
@@ -464,7 +462,6 @@ div.tour-scene {
 	--tour-scene-pathway-color: var(--bg-color);
 	--tour-scene-pathway-stroke-width: 16px;
 	--tour-scene-select-transition: 1500ms ease;
-	--tour-scene-tooltip-transition: var(--transition);
 	aspect-ratio: var(--tour-scene-aspect-ratio);
 	display: none;
 	position: relative;
@@ -673,7 +670,7 @@ div.tour-scene {
 					pointer-events: none;
 					position: absolute;
 					transform: translate3d(-50%, 0.5rem, 0);
-					transition: transform var(--tour-scene-tooltip-transition), opacity var(--tour-scene-tooltip-transition), visibility var(--tour-scene-tooltip-transition);
+					transition: transform var(--transition), opacity var(--transition), visibility var(--transition);
 					visibility: hidden;
 					z-index: 1;
 				}
@@ -977,7 +974,6 @@ div.tour-scene {
 
 /* Tour popover component prototype */
 div.tour-popover[popover] {
-	--tour-popover-toggle-transition: var(--toggle-transition);
 	--tour-popover-width: var(--tour-aside-width, 26rem);
 	--tour-popover-z-index: 1000;
 	background-color: var(--bg-color);
@@ -989,7 +985,7 @@ div.tour-popover[popover] {
 	padding: 0;
 	scrollbar-gutter: stable;
 	transform: translate3d(calc(var(--tour-popover-width) * -1), 0, 0);
-	transition: transform var(--tour-popover-toggle-transition), display var(--tour-popover-toggle-transition) allow-discrete;
+	transition: transform var(--toggle-transition), display var(--toggle-transition) allow-discrete;
 	width: var(--tour-popover-width);
 	z-index: var(--tour-popover-z-index);
 
@@ -1007,7 +1003,7 @@ div.tour-popover[popover] {
 		max-height: 90%;
 		opacity: 0;
 		transform: translate3d(0, 3rem, 0);
-		transition: transform var(--tour-popover-toggle-transition), opacity var(--tour-popover-toggle-transition);
+		transition: transform var(--toggle-transition), opacity var(--toggle-transition);
 
 		&:popover-open {
 			opacity: 1;
@@ -1179,8 +1175,6 @@ div.tour-article.tour-popover[popover] {
 /* Tour overview component prototype */
 div.tour-overview.tour-popover[popover] {
 	--tour-overview-image-bg-color: #333333;
-	--tour-overview-image-lazy-load-transition: 1000ms ease;
-	--tour-overview-transition: var(--transition);
 	grid-template-areas: "heading actions" "body body";
 	grid-template-columns: minmax(0, 1fr) auto;
 	grid-template-rows: auto minmax(0, 1fr);
@@ -1264,7 +1258,7 @@ div.tour-overview.tour-popover[popover] {
 						background-color: var(--scheme-dark-bg-color);
 						cursor: text;
 						padding-right: var(--element-height);
-						transition: width var(--tour-overview-transition);
+						transition: width var(--transition);
 						width: calc(var(--element-height) * 3);
 
 						&::placeholder {
@@ -1328,7 +1322,7 @@ div.tour-overview.tour-popover[popover] {
 
 					&[loading=lazy] {
 						opacity: 0;
-						transition: opacity var(--tour-overview-image-lazy-load-transition);
+						transition: opacity var(--lazy-load-transition);
 
 						&.is-loaded {
 							opacity: 1;
@@ -1423,7 +1417,7 @@ div.tour-overview.tour-popover[popover] {
 				position: absolute;
 				right: calc(var(--cell-padding) * 1.5);
 				transform: rotate3d(0, 0, 1, 0deg);
-				transition: var(--tour-overview-transition);
+				transition: var(--transition);
 			}
 
 			@media (hover: hover) {

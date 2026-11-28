@@ -30,7 +30,7 @@ div.layout {
 
 	@media (max-width: 62em) {
 		grid-template-areas: "aside" "main";
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 
 		> aside.layout-aside {
 

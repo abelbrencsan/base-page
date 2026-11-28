@@ -10,8 +10,6 @@ dialog.dialog {
 	--dialog-close-button-bg-color: var(--palette-secondary-bg-color);
 	--dialog-close-button-bg-hover-color: var(--palette-secondary-bg-hover-color);
 	--dialog-close-button-fg-color: var(--palette-secondary-fg-color);
-	--dialog-close-button-transition: var(--transition);
-	--dialog-transition: var(--transition);
 	background-color: var(--bg-color);
 	border-radius: var(--border-radius);
 	border: none;
@@ -41,7 +39,7 @@ dialog.dialog {
 			height: calc(var(--element-height) * 0.75);
 			justify-content: center;
 			padding: 0;
-			transition: background-color var(--dialog-transition);
+			transition: background-color var(--transition);
 			user-select: none;
 			width: calc(var(--element-height) * 0.75);
 
@@ -65,7 +63,7 @@ dialog.dialog {
 		form.dialog-close-form {
 			display: block;
 			opacity: 0;
-			transition: opacity var(--dialog-close-button-transition);
+			transition: opacity var(--transition);
 		}
 
 		@media (prefers-reduced-motion) {
