@@ -8,13 +8,14 @@ import { Page } from "../page.js";
  * Index Page
  * This class is designed to handle scripts related to index page.
  * 
+ * @import { App } from "../app.js"
  * @author Abel Brencsan
  * @license MIT License
  */
 class IndexPage extends Page {
 
 	/**
-	 * The configurations for the index page.
+	 * The configurations for the page.
 	 * 
 	 * @typedef {Object} IndexPageOptions
 	 */
@@ -128,11 +129,12 @@ class IndexPage extends Page {
 	/**
 	 * Creates an index page.
 	 * 
-	 * @param {IndexPageOptions} options - The configurations for the index page.
+	 * @param {App} app - The application the page belongs to.
+	 * @param {IndexPageOptions} options - The configurations for the page.
 	 * @returns {Page}
 	 */  
-	constructor(options = {}) {
-		super(options);
+	constructor(app, options = {}) {
+		super(app, options);
 		this.#initHomeSlider();
 		this.#initFinanceCalculator();
 	}

@@ -3338,7 +3338,6 @@
 		import { IndexPage } from "/assets/js/page/index-page.js";
 
 		// Initialize page and application
-		window.page = new IndexPage();
 		window.app = new App({
 			popupConfigs: [
 				{
@@ -3352,6 +3351,7 @@
 				}
 			]
 		});
+		window.page = new IndexPage(app);
 		window.app.page = page;
 
 	</script>
