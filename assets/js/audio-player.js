@@ -194,7 +194,7 @@ class AudioPlayer {
 		if ("errorCallback" in options) this.errorCallback = options.errorCallback;
 		if ("endCallback" in options) this.endCallback = options.endCallback;
 
-		// Initialize the tour audio player
+		// Initialize the audio player
 		this.handleEvent = (event) => this.#handleEvents(event);
 		this.#addEvents();
 		this.#audio = this.#createAudio();
@@ -408,7 +408,7 @@ class AudioPlayer {
 	}
 
 	/**
-	 * Adds event listeners related to the tour audio player.
+	 * Adds event listeners related to the audio player.
 	 * 
 	 * @returns {void}
 	 */

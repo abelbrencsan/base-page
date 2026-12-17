@@ -68,6 +68,7 @@ textarea.form-input {
 
 	&.form-input--textarea {
 		height: auto;
+		min-height: var(--element-height);
 		padding: 0.5em;
 		resize: vertical;
 	}

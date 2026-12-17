@@ -1,3 +1,4 @@
+import { AiChat } from "../ai-chat.js";
 import { Autocomplete } from "../autocomplete.js";
 import { Chart } from "../chart.js";
 import { FinanceCalculator } from "../finance-calculator.js";
@@ -8,6 +9,7 @@ import { Page } from "../page.js";
  * Index Page
  * This class is designed to handle scripts related to index page.
  * 
+ * @import { AiChatMessage } from "../ai-chat.js"
  * @import { App } from "../app.js"
  * @author Abel Brencsan
  * @license MIT License
@@ -19,6 +21,13 @@ class IndexPage extends Page {
 	 * 
 	 * @typedef {Object} IndexPageOptions
 	 */
+
+	/**
+	 * AI chat.
+	 * 
+	 * @type {AiChat|null}
+	 */
+	aiChat = null;
 
 	/**
 	 * Home slider.
@@ -135,17 +144,105 @@ class IndexPage extends Page {
 	 */  
 	constructor(app, options = {}) {
 		super(app, options);
+		this.#initAiChat();
 		this.#initHomeSlider();
 		this.#initFinanceCalculator();
 	}
 
 	/**
-	 * Event handler that is triggered when the breakpoint has changed.
+	 * Initializes the AI chat.
 	 * 
-	 * @param {MediaQueryListEvent} event - The event to be handled.
 	 * @returns {void}
 	 */
-	onBreakpointChange(event) {}
+	#initAiChat() {
+		const elem = document.querySelector("[data-ai-chat]");
+		if (elem) {
+			this.aiChat = new AiChat({
+				wrapper: elem,
+				form: elem.querySelector("[data-ai-chat-form]"),
+				sendTrigger: elem.querySelector("[data-ai-chat-send-trigger]"),
+				prompt: elem.querySelector("[data-ai-chat-prompt]"),
+				messageList: elem.querySelector("[data-ai-chat-message-list]"),
+				errorIndicator: elem.querySelector("[data-ai-chat-error-indicator]"),
+				createMessageElement: (aiChat, message) => {
+					return this.#createElementAiChatMessage(message);
+				},
+				getAnswer: async (aiChat, message) => {
+					await new Promise(resolve => setTimeout(resolve, 2000));
+					try {
+						const request = new Request("http://127.0.0.1:8000/ai-chat-response.json");
+						const response = await fetch(request);
+						if (response.status !== 200) {
+							throw new Error(`${response.status} HTTP error`);
+						} else {
+							const data = await response.json();
+							const content = data.content.find((item) => {
+								return (item.type == "text");
+							});
+							return content.text;
+						}
+					} catch (error) {
+						throw error;
+					}
+				},
+				appendMessageCallback: (aiChat, messageElem) => {
+					messageElem.scrollIntoView({
+						behavior: "smooth",
+						block: "center"
+					});
+				},
+				sendingDisabledCallback: (aiChat) => {
+					const toolElems = aiChat.wrapper.querySelectorAll("[data-ai-chat-tool]");
+					toolElems.forEach((toolElem) => {
+						toolElem.setAttribute("disabled", "disabled");
+					});
+				},
+				sendingEnabledCallback: (aiChat) => {
+					const toolElems = aiChat.wrapper.querySelectorAll("[data-ai-chat-tool]");
+					toolElems.forEach((toolElem) => {
+						toolElem.removeAttribute("disabled");
+					});
+				}
+			});
+		}
+	}
+
+	/**
+	 * Creates an HTML element from the specified AI chat message.
+	 * 
+	 * @param {AiChatMessage} message - The AI chat message to create the HTML element from.
+	 * @returns {HTMLElement}
+	 */
+	#createElementAiChatMessage(message) {
+		const elem = document.createElement("div");
+		const currentTime = this.#getCurrentTime();
+		const monogram = message.role.name == "user" ? "You" : "AI";
+		const role = message.role.name == "user" ? "You" : "Assistant";
+		elem.classList.add("ai-chat-message");
+		elem.setAttribute("data-ai-chat-message-role", message.role.name);
+		elem.innerHTML = `
+			<div class="ai-chat-message-avatar">${monogram}</div>
+			<div class="ai-chat-message-role">${role}</div>
+			<time>${currentTime}</time>
+			<div class="ai-chat-message-content">
+				<p>${message.content}</p>
+			</div>
+		`;
+		return elem;
+	}
+
+	/**
+	 * Retrieves the current time in hh:mm format.
+	 * 
+	 * @returns {string}
+	 */
+	#getCurrentTime() {
+		return new Date().toLocaleTimeString("en-US", {
+			hour12: false,
+			hour: "2-digit",
+			minute: "2-digit"
+		});
+	}
 
 	/**
 	 * Initializes the home slider.
@@ -234,6 +331,14 @@ class IndexPage extends Page {
 			});
 		}
 	}
+
+	/**
+	 * Event handler that is triggered when the breakpoint has changed.
+	 * 
+	 * @param {MediaQueryListEvent} event - The event to be handled.
+	 * @returns {void}
+	 */
+	onBreakpointChange(event) {}
 }
 
 export { IndexPage };

@@ -7,7 +7,7 @@
 /* Photo glider component prototype */
 div.photo-glider.glider {
 	
-	ul.glider-list {
+	> ul.glider-list {
 
 		> li {
 
@@ -39,7 +39,7 @@ div.photo-glider.glider {
 
 	@supports (animation-timeline: view()) {
 
-		ul.glider-list {
+		> ul.glider-list {
 
 			> li {
 

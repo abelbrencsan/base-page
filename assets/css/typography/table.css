@@ -7,6 +7,7 @@
 /* Table typography */
 table {
 	border-collapse: collapse;
+	margin-bottom: var(--element-margin);
 	width: 100%;
 
 	caption {

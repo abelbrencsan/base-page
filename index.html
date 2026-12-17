@@ -108,6 +108,13 @@
 				</nav>
 				<ul class="navbar-account-list">
 					<li>
+						<button type="button" popovertarget="ai-chat-side-panel" popovertargetaction="toggle" aria-label="AI chat" title="AI chat">
+							<svg class="icon" aria-hidden="true">
+								<use xlink:href="#icon-sparkles"></use>
+							</svg>
+						</button>
+					</li>
+					<li>
 						<button type="button" popovertarget="cart-side-panel" popovertargetaction="toggle" aria-label="Cart" title="Cart">
 							<svg class="icon" aria-hidden="true">
 								<use xlink:href="#icon-cart"></use>
@@ -154,7 +161,7 @@
 	</div>
 
 	<!-- Home slider -->
-	<div class="home-slider glider" data-home-slider>
+	<div class="home-slider glider" data-home-slider hidden>
 		<ul class="glider-list" data-home-slider-viewport>
 			<li data-home-slider-list-item>
 				<div class="home-slider-item glider-item">
@@ -231,7 +238,7 @@
 	</div>
 
 	<!-- Sample tour -->
-	<div id="sample-tour" class="tour" data-tour>
+	<div id="sample-tour" class="tour" data-tour hidden>
 		<div class="tour-viewport" data-tour-viewport>
 			<div id="scene-1" class="tour-scene tour-scene--map" data-tour-scene="map" data-tour-scene-top-left-coordinate="0,0" data-tour-scene-bottom-right-coordinate="5000,2500" data-tour-scene-effect="cloud">
 				<ul class="tour-scene-tile-list" data-tour-scene-tile-list data-tour-scene-map-tile-columns="2">
@@ -3122,6 +3129,31 @@
 				</li>
 			</ul>
 
+			<!-- Section header -->
+			<header class="header header--section">
+				<h2>Empty state</h2>
+				<p>Lorem ipsum dolor amet si</p>
+			</header>
+
+			<!-- Empty state -->
+			<div class="empty-state">
+				<div class="empty-state-wrapper">
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-cart"></use>
+					</svg>
+					<h2>Empty cart</h2>
+					<p>Maiores quaerat exercitationem provident et tempora</p>
+					<ul class="empty-state-button-list button-list">
+						<li>
+							<button type="button" class="button button--primary">Button 1</button>
+						</li>
+						<li>
+							<button type="button" class="button button--secondary">Button 2</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+
 		</div>
 	</section>
 
@@ -3328,6 +3360,79 @@
 				<use xlink:href="#icon-close"></use>
 			</svg>
 		</button>
+	</aside>
+
+	<!-- AI chat side panel -->
+	<aside id="ai-chat-side-panel" class="side-panel side-panel--ai-chat" popover>
+		<div class="side-panel-header">
+			<h2>AI chat</h2>
+			<button type="button" class="side-panel-close" popovertarget="ai-chat-side-panel" popovertargetaction="hide" title="Close" aria-label="Close">
+				<svg class="icon" aria-hidden="true">
+					<use xlink:href="#icon-close"></use>
+				</svg>
+			</button>
+		</div>
+		<div class="ai-chat" data-ai-chat>
+			<div class="ai-chat-panel">
+				<ul class="ai-chat-message-list" data-ai-chat-message-list></ul>
+				<div class="ai-chat-status ai-chat-status--pending">
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-sync"></use>
+					</svg> Thinking…
+				</div>
+				<div class="ai-chat-status ai-chat-status--error">
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-close-circle"></use>
+					</svg>
+					<span data-ai-chat-error-indicator></span>
+				</div>
+				<div class="ai-chat-empty-state">
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-sparkles"></use>
+					</svg>
+					<h3>Hello, I am Johny AI</h3>
+					<p>How can I make things easier for you?</p>
+					<ul class="ai-chat-empty-state-button-list button-list">
+						<li>
+							<button type="button" class="button button--primary">Button 1</button>
+						</li>
+						<li>
+							<button type="button" class="button button--secondary">Button 2</button>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<form class="ai-chat-form form" method="get" action="#" data-ai-chat-form>
+				<div class="ai-chat-form-item form-item is-required">
+					<label class="form-label is-visually-hidden" for="aiChatPrompt">What would you like to know?</label>
+					<textarea name="prompt" id="aiChatPrompt" class="ai-chat-form-input form-input form-input--textarea" placeholder="Ask anything" data-ai-chat-prompt></textarea>
+				</div>
+				<button type="submit" class="ai-chat-form-send button" aria-label="Send" title="Send" data-ai-chat-send-trigger>
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-arrow-up"></use>
+					</svg>
+					<svg class="icon" aria-hidden="true">
+						<use xlink:href="#icon-sync"></use>
+					</svg>
+				</button>
+				<ul class="ai-chat-form-action-list">
+					<li>
+						<button type="button" data-ai-chat-tool>
+							<svg class="icon" aria-hidden="true">
+								<use xlink:href="#icon-attach"></use>
+							</svg> Attach
+						</button>
+					</li>
+					<li>
+						<button type="button" data-ai-chat-tool>
+							<svg class="icon" aria-hidden="true">
+								<use xlink:href="#icon-options"></use>
+							</svg> Tools
+						</button>
+					</li>
+				</ul>
+			</form>
+		</div>
 	</aside>
 
 	<!-- Scripts -->

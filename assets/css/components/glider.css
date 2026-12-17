@@ -11,7 +11,7 @@ div.glider {
 	--glider-scroll-snap-align: start;
 	--glider-width: calc(var(--glider-base-width) + var(--glider-gap));
 
-	ul.glider-list {
+	> ul.glider-list {
 		display: flex;
 		flex-flow: row nowrap;
 		list-style: none;
@@ -39,13 +39,13 @@ div.glider {
 		}
 	}
 
-	ul.glider-action-list.button-list {
+	> ul.glider-action-list.button-list {
 		justify-content: center;
 	}
 
 	&:not(.is-scrollable) {
 
-		ul.glider-action-list.button-list {
+		> ul.glider-action-list.button-list {
 
 			> li {
 

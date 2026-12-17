@@ -2882,7 +2882,7 @@ class TourSceneCoordinate {
 	 * 
 	 * @type {number}
 	 */
-	lat = 0;
+	role = 0;
 
 	/**
 	 * The longitude of the coordinate.

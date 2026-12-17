@@ -5,7 +5,7 @@
  * @author Abel Brencsan
  * @license MIT License
  */
-class Dialog {
+class Dialog extends EventTarget {
 
 	/**
 	 * The type of the dialog.
@@ -275,6 +275,7 @@ class Dialog {
 	 * @returns {Dialog}
 	 */
 	constructor(options) {
+		super();
 
 		// Test required options
 		if (typeof options.type !== "string") {
@@ -337,6 +338,7 @@ class Dialog {
 				this.#openDialog();
 				break;
 		}
+		this.dispatchEvent(new CustomEvent("open"));
 		if (typeof(this.openCallback) == "function") this.openCallback(this);
 	}
 
@@ -348,6 +350,7 @@ class Dialog {
 	close() {
 		if (!this.dialog) return;
 		this.dialog.close();
+
 	}
 
 	/**
@@ -555,6 +558,7 @@ class Dialog {
 		this.#addCustomClasses();
 		if (this == Dialog.activeInstance) {
 			this.dialog.showModal();
+			this.dispatchEvent(new CustomEvent("show"));
 			if (typeof(this.showCallback) == "function") this.showCallback(this);
 		}
 	}
@@ -611,6 +615,7 @@ class Dialog {
 				this.#isDialogClosed();
 				break;
 		}
+		this.dispatchEvent(new CustomEvent("close"));
 		if (typeof(this.closeCallback) == "function") this.closeCallback(this);
 	}
 
@@ -620,6 +625,7 @@ class Dialog {
 	 * @returns {void}
 	 */
 	#isCancelled() {
+		this.dispatchEvent(new CustomEvent("cancel"));
 		if (typeof(this.cancelCallback) == "function") this.cancelCallback(this);
 	}
 

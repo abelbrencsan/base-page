@@ -1,0 +1,74 @@
+/*!
+ * Empty state CSS component
+ * Author: Abel Brencsan
+ * Licensed under the MIT license
+ */
+
+/* Empty state component prototype */
+div.empty-state {
+	background-color: var(--border-bg-color);
+	border-radius: var(--border-radius);
+	display: flex;
+	justify-content: center;
+	margin-bottom: var(--element-margin);
+	padding: var(--element-margin) var(--box-padding);
+	text-align: center;
+
+	div.empty-state-wrapper {
+		max-width: calc(var(--container-width) * 0.5);
+	}
+
+	svg.icon {
+		height: 48px;
+		width: 48px;
+	}
+
+	h1, h2, h3, h4, h5, h6, .heading {
+		font-size: var(--heading-2-font-size);
+		margin-bottom: var(--block-margin)
+	}
+
+	p {
+		margin-bottom: calc(var(--element-margin) * 0.5);
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	ul.empty-state-button-list.button-list {
+		justify-content: center;
+		margin-bottom: 0;
+
+		&:not(.button-list--group) {
+
+			> li {
+
+				a.button, button.button {
+					min-width: 10rem;
+				}
+			}
+		}
+	}
+
+	@media (max-width: 32em) {
+
+		ul.empty-state-button-list.button-list {
+
+			&:not(.button-list--group) {
+
+				> li {
+					flex: 0 0 100%;
+
+					a.button, button.button {
+						width: 100%;
+					}
+				}
+			}
+		}
+	}
+}
+
+/* Empty state component extensions */
+div.empty-state {
+}

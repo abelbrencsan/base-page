@@ -24,7 +24,7 @@ dialog.slideshow.dialog {
 		height: 100%;
 		width: 100%;
 
-		ul.glider-list {
+		> ul.glider-list {
 			height: 100%;
 			margin-bottom: 0;
 			width: 100%;
@@ -59,7 +59,7 @@ dialog.slideshow.dialog {
 			}
 		}
 	
-		ul.glider-action-list.button-list {
+		> ul.glider-action-list.button-list {
 			bottom: calc(var(--element-margin) * 0.5);
 			left: 50%;
 			margin-bottom: 0;
